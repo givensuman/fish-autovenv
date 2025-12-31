@@ -1,3 +1,7 @@
+<div align="center">
+  <img alt="fish-eza" src="./assets/logo.png" width="200" />
+</div>
+
 # fish-autovenv
 
 A Fish plugin to automatically activate and deactivate Python virtual environments when changing directories.
