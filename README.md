@@ -1,5 +1,5 @@
 <div align="center">
-  <img alt="fish-eza" src="./assets/logo.png" width="200" />
+  <img alt="fish-autovenv" src="./assets/logo.png" height="200" />
 </div>
 
 # fish-autovenv
@@ -22,4 +22,4 @@ fisher install givensuman/fish-autovenv
 
 ### License
 
-[MIT](../LICENSE)
+[MIT](./LICENSE)
