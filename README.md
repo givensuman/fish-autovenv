@@ -1,25 +1,25 @@
-<div align="center">
-  <img alt="fish-autovenv" src="./assets/logo.png" height="200" />
-</div>
+![fish-autovenv logo](./assets/logo.png)
 
 # fish-autovenv
 
-A Fish plugin to automatically activate and deactivate Python virtual environments when changing directories.
-
-### Installation
+## Installation
 
 Install with [fisher](https://github.com/jorgebucaran/fisher):
 
-```shell
+```fish
 fisher install givensuman/fish-autovenv
 ```
 
-### Environment variables
+## Usage
 
-| Variable         | Description                                  | Default   |
-| ---------------- | -------------------------------------------- | --------- |
-| autovenv_disable | whether to disable behavior; any value works | undefined |
+In interactive shells, the plugin activates the nearest `.venv` in the current directory or its parents, including when the shell starts there. It deactivates that environment when you leave the project. Environments that you activate yourself are not deactivated.
 
-### License
+## Configuration
+
+| Variable | Description | Default |
+| --- | --- | --- |
+| `autovenv_disable` | Turns the plugin off when set to any value | unset |
+
+## License
 
 [MIT](./LICENSE)

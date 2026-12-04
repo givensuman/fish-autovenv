@@ -2,26 +2,32 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+
+permissions:
+  contents: read
 
 jobs:
-  lint:
+  test:
     runs-on: ubuntu-latest
-    name: Check code
-    
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Install Fish shell
+      - name: Install Fish
         run: |
+          sudo add-apt-repository -y ppa:fish-shell/release-4
           sudo apt-get update
           sudo apt-get install -y fish
 
-      - name: Verify fish syntax
+      - name: Check syntax
         run: |
-          for file in $(find . -name "*.fish" -type f); do
-            fish -n "$file" || exit 1
-          done
+          find . -name "*.fish" -type f -print0 | xargs -0 -n1 fish -n
+
+      - name: Run tests
+        env:
+          # fishtape 3.0.1
+          FISHTAPE: https://raw.githubusercontent.com/jorgebucaran/fishtape/21ccd8c0742b2549093fe5918b0bd565dd43a9ba/functions/fishtape.fish
+        run: |
+          curl -fsSL "$FISHTAPE" -o "$RUNNER_TEMP/fishtape.fish"
+          fish -c "source $RUNNER_TEMP/fishtape.fish; fishtape tests/*.test.fish"
